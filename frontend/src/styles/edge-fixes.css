@@ -1,0 +1,28 @@
+/*
+ * Ispravci za Microsoft Edge (Windows)
+ * ------------------------------------
+ * Edge je Chromium, ali na Windowsu dodaje vlastite (native) kontrole
+ * unutar form inputa koje Chrome ne prikazuje. To uzrokuje dvostruke
+ * ikone i razlicit izgled u odnosu na Chrome. Ova pravila normaliziraju
+ * ponasanje tako da Edge izgleda jednako kao Chrome.
+ */
+
+/*
+ * 1. Native "oko" za otkrivanje lozinke (::-ms-reveal).
+ * Edge dodaje vlastito oko u sva password polja. Aplikacija vec ima
+ * vlastiti mdi-eye toggle (LoginView), pa bi u Edgeu bilo DVA oka.
+ * U ostalim password poljima (ProfileDialog, AdminUsersView) native oko
+ * se pojavljuje samo u Edgeu, sto se razlikuje od Chromea. Skrivamo ga.
+ */
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+/*
+ * 2. Native "X" za brisanje (::-ms-clear).
+ * Edge dodaje vlastiti X za brisanje na text/search/number inputima,
+ * sto duplicira Vuetify "clearable" ikonu. Skrivamo native X.
+ */
+input::-ms-clear {
+  display: none;
+}
